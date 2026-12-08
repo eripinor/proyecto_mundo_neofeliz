@@ -1,302 +1,305 @@
-# Un mundo neo-feliz
 
-**Proyecto de análisis de datos y visualización con PostgreSQL y Power BI**
+<div align="center">
+  <img src="fotos/cabecera.png" alt="Un mundo neo-feliz" width="100%">
+</div>
 
-## Descripción
+<p align="center"><em>Una investigación visual sobre bienestar, desarrollo y sostenibilidad.</em></p>
 
-*Un mundo neo-feliz* es un proyecto de análisis de datos desarrollado a partir de los **Indicadores del Desarrollo Mundial (World Development Indicators, WDI)** del Banco Mundial.
+<p align="center">
+  <img src="https://img.shields.io/badge/Power%20BI-Informe-C9A96E?style=flat-square&labelColor=173C36">
+  <img src="https://img.shields.io/badge/PostgreSQL-16-49665C?style=flat-square&labelColor=173C36">
+  <img src="https://img.shields.io/badge/SQL-Consultas-F5F0E3?style=flat-square&labelColor=173C36">
+  <img src="https://img.shields.io/badge/DAX-Medidas-C9A96E?style=flat-square&labelColor=173C36">
+</p>
 
-El proyecto explora algunos aspectos del desarrollo y de las condiciones de vida en distintos países y regiones: salud, economía, acceso a servicios, conectividad y medio ambiente.
+---
 
-La referencia a *Un mundo feliz*, de Aldous Huxley, funciona como inspiración para plantear una pregunta general: **¿hemos construido un mundo mejor o simplemente un mundo más desarrollado?**
+# UN MUNDO NEO-FELIZ
 
-El objetivo no es demostrar una conclusión predeterminada ni medir directamente la felicidad. Se trata de observar qué muestran los indicadores disponibles, identificar diferencias y tendencias, y explicar con rigor qué se puede —y qué no se puede— concluir a partir de ellos.
+## ¿Hemos avanzado como sociedad o simplemente hemos progresado?
 
-## Objetivos
+## La inspiración
 
-- Practicar consultas SQL sobre una base de datos relacional real.
-- Preparar y comprobar los datos antes de visualizarlos.
-- Aprender a construir gráficos y un panel interactivo en Power BI.
-- Comparar tendencias mundiales y diferencias entre países, regiones y grupos de ingresos.
-- Comunicar los resultados mediante una presentación apoyada en los gráficos.
-- Reconocer las limitaciones de los datos y evitar conclusiones que no estén respaldadas por ellos.
+El nombre del proyecto nace de una referencia literaria: *Un mundo feliz* (*Brave New World*, 1932), de **Aldous Huxley**. La novela plantea una sociedad que ha alcanzado un alto grado de desarrollo científico y tecnológico, pero invita a cuestionar qué significa realmente vivir bien y qué puede perderse cuando el progreso se convierte en un fin en sí mismo.
 
-## Fuente y descripción de los datos
+Tomando esa idea como punto de partida, este proyecto traslada la reflexión al mundo actual: vivimos en una época marcada por avances médicos, tecnológicos y sociales; sin embargo, progreso tecnológico y bienestar no son necesariamente lo mismo, ya que no todo avance implica un menor impacto sobre el planeta.
 
-La base de datos utilizada contiene indicadores del **Banco Mundial – World Development Indicators (WDI)**.
+De esa inquietud nace **Un mundo neo-feliz**: una exploración de los indicadores mundiales de desarrollo para observar hasta qué punto los avances de las últimas décadas se han traducido en mejores condiciones de vida y si ese progreso está siendo compatible con la sostenibilidad: ¿realmente progresar también significa vivir mejor?
 
-| Característica | Contenido |
-|---|---:|
-| Indicadores | 51 |
-| Países y territorios | 217 |
-| Agregados estadísticos | 48 |
-| Registros en la tabla `hechos` | 512.890 |
-| Periodo global disponible | 1960–2025 |
+---
 
-La cobertura temporal no es igual para todos los indicadores: cada serie tiene sus propios años disponibles.
+## Las preguntas de investigación
 
-**Licencia y atribución:** Banco Mundial, *World Development Indicators*. Los datos se distribuyen bajo licencia Creative Commons Atribución 4.0 (CC BY 4.0). La atribución prevista es: «Fuente: Banco Mundial, Indicadores del Desarrollo Mundial».
+El análisis se organiza en tres bloques. Cada pregunta se responde a partir de la evolución de los indicadores seleccionados.
 
-## Herramientas utilizadas
+### 01 · ¿Vivimos mejor?
 
-- **PostgreSQL 16:** base de datos relacional.
-- **SQL:** exploración, selección y preparación de los datos.
-- **Visual Studio Code + SQLTools:** entorno utilizado para ejecutar las consultas SQL.
-- **Power BI Desktop:** herramienta prevista para crear las visualizaciones y el panel.
+**Pregunta principal:** ¿Han mejorado las condiciones básicas de vida en el mundo?
 
-## Modelo de datos
-
-La base sigue un esquema en estrella, con una tabla de hechos central y tablas descriptivas relacionadas.
-
-| Tabla | Contenido principal |
+| Pregunta específica | Indicador utilizado |
 |---|---|
-| `hechos` | Valores por país, indicador y año: `iso3`, `codigo_indicador`, `anio`, `valor`. |
-| `paises` | Nombre, región, grupo de ingresos y clasificación de agregado. |
-| `indicadores` | Código, nombre, tema, unidad y definición del indicador. |
-| `anios` | Año y década. |
+| ¿Vivimos más años que al comienzo del siglo? | Esperanza de vida al nacer |
+| ¿Ha aumentado el gasto sanitario por persona? | Gasto sanitario per cápita |
+| ¿Ha mejorado el acceso al agua potable segura? | Agua potable segura |
+| ¿Ha llegado la electricidad a una mayor parte de la población? | Acceso a electricidad |
 
-Relaciones utilizadas en el modelo de Power BI:
+<div align="center">
+  <img src="fotos/01_condiciones_basicas.jpg" alt="Dashboard: salud y condiciones de vida" width="100%">
+</div>
 
-- `hechos[iso3]` → `paises[iso3]`
-- `hechos[codigo_indicador]` → `indicadores[codigo]`
-- `hechos[anio]` → `anios[anio]`
+### 02 · ¿Estamos más conectados y formados?
 
-Las relaciones son de varios a uno, con filtro cruzado en una sola dirección. Las vistas auxiliares disponibles en la base no forman parte del modelo actual de Power BI.
+**Pregunta principal:** ¿Ha avanzado el acceso mundial a la educación y a la tecnología?
 
-## Preguntas del proyecto
-
-El análisis se organiza alrededor de cuatro preguntas:
-
-1. **¿Vivimos más y tenemos mejores condiciones de vida?**  
-   Evolución mundial de la esperanza de vida, la mortalidad infantil, el acceso a la electricidad y el uso de internet.
-
-2. **¿Los países ricos viven mejor?**  
-   Comparación entre PIB per cápita ajustado por paridad de poder adquisitivo (PPA) y esperanza de vida, además de la esperanza de vida media por grupo de ingresos.
-
-3. **¿Estamos pagando un precio por nuestro desarrollo?**  
-   Comparación regional de emisiones de CO₂ per cápita y evolución mundial del consumo de energía renovable.
-
-4. **¿Hemos avanzado todos por igual?**  
-   Comparación regional de esperanza de vida y uso de internet.
-
-Estas preguntas sirven para orientar la exploración. Las respuestas definitivas se formularán después de analizar las visualizaciones en Power BI.
-
-## Consultas SQL realizadas
-
-Se han preparado ocho consultas SQL. Cada consulta genera el conjunto de datos necesario para una visualización.
-
-| Archivo | Consulta | Objetivo |
-|---|---|---|
-| `01_esperanza_vida_mortalidad.sql` | Esperanza de vida y mortalidad infantil | Observar la evolución mundial de dos indicadores de salud. |
-| `02_electricidad_internet.sql` | Electricidad e internet | Observar la expansión mundial del acceso a electricidad y de la conectividad. |
-| `03_pib_esperanza_vida_paises.sql` | PIB PPA y esperanza de vida | Explorar la relación entre riqueza por habitante y esperanza de vida en los países. |
-| `04_esperanza_vida_grupo_ingresos.sql` | Esperanza de vida por grupo de ingresos | Comparar la esperanza de vida media de los grupos de ingresos. |
-| `05_emisiones_co2_region.sql` | Emisiones de CO₂ por región | Comparar las emisiones medias por persona entre regiones. |
-| `06_energia_renovable_mundial.sql` | Energía renovable mundial | Observar la evolución del porcentaje de energía renovable en el consumo final. |
-| `07_esperanza_vida_region.sql` | Esperanza de vida por región | Comparar la esperanza de vida media de las regiones. |
-| `08_internet_region.sql` | Internet por región | Comparar el porcentaje medio de usuarios de internet entre regiones. |
-
-### Criterios aplicados en las consultas
-
-- Para las series de evolución mundial se ha utilizado el agregado **«Mundo»** de la base de datos.
-- Para las comparaciones entre países y regiones se han excluido los agregados estadísticos (`es_agregado = false`).
-- Las comparaciones transversales se han realizado con **2022** como año de referencia.
-- Las medias por región y grupo de ingresos son medias simples de los países con dato disponible; no están ponderadas por población.
-- No se han sustituido los datos ausentes por ceros.
-- En la consulta 3 se ha excluido la República Centroafricana (`CAF`) por las anomalías detectadas en su serie de esperanza de vida. La exclusión afecta únicamente a esa comparación y no modifica la base de datos original.
-
-## Resultados de la exploración SQL
-
-Los resultados que se muestran a continuación describen los datos obtenidos en las consultas. No constituyen todavía las conclusiones finales del proyecto.
-
-### 1. Evolución mundial de esperanza de vida y mortalidad infantil
-
-La consulta devuelve 100 registros:
-
-- Esperanza de vida: 1960–2024, 65 observaciones.
-- Mortalidad infantil: 1990–2024, 35 observaciones.
-
-En el periodo común **1990–2024**:
-
-- La esperanza de vida mundial pasa de **65,1 años** en 1990 a **73,5 años** en 2024.
-- La mortalidad infantil pasa de **64,0** a **27,7 fallecimientos por cada 1.000 nacidos vivos**.
-
-Los valores reflejan una evolución favorable en ambos indicadores durante el periodo común. Se representarán en gráficos separados porque utilizan unidades diferentes.
-
-### 2. Evolución mundial del acceso a electricidad y de internet
-
-La consulta devuelve 48 registros:
-
-- Acceso a la electricidad: 1998–2024, 27 observaciones.
-- Usuarios de internet: 2005–2025, 21 observaciones.
-
-En el periodo común **2005–2024**:
-
-- El acceso mundial a electricidad pasa del **80,7 %** en 2005 al **91,9 %** en 2024.
-- El uso de internet pasa del **15,6 %** en 2005 al **71,2 %** en 2024.
-
-Los resultados muestran una expansión de ambos servicios. El gráfico comparativo utilizará el periodo común 2005–2024.
-
-### 3. PIB per cápita PPA y esperanza de vida por país
-
-La consulta final devuelve **198 países**, correspondientes a 2022. No contiene valores vacíos ni países duplicados.
-
-- PIB per cápita PPA: aproximadamente **1.028–134.828 dólares internacionales constantes**.
-- Esperanza de vida: aproximadamente **53,9–85,7 años**.
-- Distribución por grupo de ingresos: 74 países de ingreso alto, 58 de ingreso mediano alto, 46 de ingreso mediano bajo y 20 de ingreso bajo.
-
-El conjunto permite explorar visualmente si existe una asociación entre riqueza por habitante y esperanza de vida. La asociación no demuestra causalidad.
-
-#### Anomalía detectada: República Centroafricana
-
-Al revisar el dato de esperanza de vida de la República Centroafricana se encontraron fuertes oscilaciones entre 2018 y 2024:
-
-| Año | Esperanza de vida |
-|---:|---:|
-| 2018 | 52,297 |
-| 2019 | 31,530 |
-| 2020 | 50,596 |
-| 2021 | 40,279 |
-| 2022 | 18,818 |
-| 2023 | 57,408 |
-| 2024 | 57,671 |
-
-Por esta razón, el país se ha excluido de la comparación de PIB y esperanza de vida de 2022. La anomalía y el criterio de exclusión deberán mencionarse al explicar el gráfico.
-
-### 4. Esperanza de vida media por grupo de ingresos
-
-Resultado de 2022:
-
-| Grupo de ingresos | Esperanza de vida media | Países incluidos |
-|---|---:|---:|
-| Ingreso alto | 79,2 años | 86 |
-| Ingreso mediano alto | 73,3 años | 59 |
-| Ingreso mediano bajo | 67,7 años | 47 |
-| Ingreso bajo | 62,0 años | 25 |
-
-En los datos disponibles, la media de esperanza de vida es mayor en los grupos de ingresos más altos. El número de países incluido varía entre grupos.
-
-### 5. Emisiones de CO₂ per cápita por región
-
-Resultado de 2022. Los valores son medias de países dentro de cada región, expresadas en toneladas por persona.
-
-| Región | Media de CO₂ per cápita | Países incluidos |
-|---|---:|---:|
-| América del Norte | 11,06 | 3 |
-| Oriente Medio, Norte de África, Afganistán y Pakistán | 9,17 | 22 |
-| Europa y Asia central | 6,17 | 49 |
-| Asia oriental y el Pacífico | 6,14 | 37 |
-| América Latina y el Caribe | 2,97 | 39 |
-| Asia meridional | 1,58 | 6 |
-| África al sur del Sahara | 0,92 | 47 |
-
-Se observan diferencias regionales en las emisiones medias por persona. Algunas regiones tienen pocos países con datos disponibles, especialmente América del Norte y Asia meridional.
-
-### 6. Evolución mundial de la energía renovable
-
-La consulta devuelve **31 registros**, correspondientes al periodo **1990–2020**.
-
-- 1990: **16,68 %** del consumo final de energía.
-- 2020: **19,74 %**.
-
-El resultado disponible para el agregado mundial termina en 2020, aunque el catálogo del indicador tenga cobertura potencial posterior. El gráfico no se prolongará más allá del último año con dato.
-
-### 7. Esperanza de vida media por región
-
-Resultado de 2022:
-
-| Región | Esperanza de vida media | Países incluidos |
-|---|---:|---:|
-| América del Norte | 80,2 años | 3 |
-| Europa y Asia central | 78,4 años | 58 |
-| Oriente Medio, Norte de África, Afganistán y Pakistán | 75,5 años | 23 |
-| América Latina y el Caribe | 74,8 años | 42 |
-| Asia meridional | 74,5 años | 6 |
-| Asia oriental y el Pacífico | 73,6 años | 37 |
-| África al sur del Sahara | 63,1 años | 48 |
-
-En esta comparación, América del Norte presenta la media más alta y África al sur del Sahara la más baja. La media de América del Norte se basa en solo tres países con datos.
-
-### 8. Porcentaje de usuarios de internet por región
-
-Resultado de 2022:
-
-| Región | Usuarios de internet | Países incluidos |
-|---|---:|---:|
-| América del Norte | 93,4 % | 2 |
-| Europa y Asia central | 88,1 % | 51 |
-| Oriente Medio, Norte de África, Afganistán y Pakistán | 83,9 % | 19 |
-| Asia oriental y el Pacífico | 76,1 % | 26 |
-| América Latina y el Caribe | 74,3 % | 33 |
-| Asia meridional | 60,6 % | 6 |
-| África al sur del Sahara | 38,1 % | 45 |
-
-Los resultados muestran diferencias regionales en el uso de internet. La media de América del Norte se basa únicamente en dos países con datos, por lo que debe interpretarse con cautela.
-
-## Periodos que se utilizarán en Power BI
-
-No todos los indicadores tienen cobertura para los mismos años. Para evitar comparaciones desiguales, se han establecido estos periodos:
-
-| Visualización | Periodo |
+| Pregunta específica | Indicador utilizado |
 |---|---|
-| Esperanza de vida y mortalidad infantil | 1990–2024 |
-| Electricidad e internet | 2005–2024 |
-| PIB PPA y esperanza de vida por país | 2022 |
-| Esperanza de vida por grupo de ingresos | 2022 |
-| Emisiones de CO₂ por región | 2022 |
-| Energía renovable mundial | 1990–2020 |
-| Esperanza de vida por región | 2022 |
-| Internet por región | 2022 |
+| ¿Ha aumentado la proporción de adultos alfabetizados? | Alfabetización de adultos |
+| ¿Se ha extendido el uso de internet? | Usuarios de internet |
 
-## Limitaciones y precauciones
+<div align="center">
+  <img src="fotos/02_educacion_tecnologia.jpg" alt="Dashboard: educación y tecnología" width="100%">
+</div>
 
-- **Cobertura desigual:** no todos los países tienen datos para todos los indicadores y años.
-- **Medias simples:** las medias regionales y por grupo de ingresos no están ponderadas por población. Cada país con dato tiene el mismo peso.
-- **Agregados:** los registros como «Mundo» o las regiones estadísticas no deben mezclarse con países en comparaciones entre países.
-- **Datos anómalos:** se ha excluido CAF de la consulta 3 por las oscilaciones detectadas en su serie de esperanza de vida.
-- **Correlación y causalidad:** que dos indicadores evolucionen juntos o estén asociados no demuestra que uno provoque el otro.
-- **Alcance de los indicadores:** la base no mide directamente felicidad, satisfacción vital ni bienestar psicológico. El análisis se limita a los indicadores disponibles.
+### 03 · ¿Progresamos de forma sostenible?
 
-## Estado actual del proyecto
+**Pregunta principal:** ¿Estamos avanzando hacia un modelo energético más sostenible y reduciendo nuestro impacto ambiental?
 
-- [x] Exploración inicial de la base de datos.
-- [x] Revisión de tablas, dimensiones y relaciones.
-- [x] Selección de preguntas de análisis.
-- [x] Preparación de las ocho consultas SQL.
-- [x] Exportación y revisión de los resultados.
-- [x] Comprobación de la anomalía de la República Centroafricana.
-- [x] Definición de los periodos de análisis.
-- [ ] Construcción de las visualizaciones en Power BI.
-- [ ] Diseño y organización del panel.
-- [ ] Interpretación final de los resultados.
-- [ ] Preparación de la presentación del proyecto.
+| Pregunta específica | Indicador utilizado |
+|---|---|
+| ¿Ha aumentado la participación de las energías renovables? | Consumo de energías renovables |
+| ¿Han disminuido las emisiones de CO₂ por persona? | Emisiones de CO₂ per cápita |
 
-## Estructura prevista del repositorio
+<div align="center">
+  <img src="fotos/03_sostenibilidad.jpg" alt="Dashboard: energía y medioambiente" width="100%">
+</div>
+
+---
+
+## Conclusiones finales
+
+Esta sección responde directamente a las preguntas planteadas al inicio del proyecto. Las conclusiones se basan en las tendencias y valores que muestra el dashboard para el periodo 2000–2020*.
+
+*Excepto el uso de internet, cuya serie comienza en 2005.*
+
+### 01 · ¿Vivimos mejor?
+
+**¿Vivimos más años que al comienzo del siglo?**
+
+**Sí**. La esperanza de vida mundial aumenta durante el periodo: el gráfico pasa de aproximadamente 67 años al comienzo de la serie a algo más de 72 años en 2020. Es una señal clara de mejora en la longevidad.
+
+**¿Ha aumentado el gasto sanitario por persona?**
+
+**Sí**. El gasto sanitario per cápita muestra una tendencia general ascendente y la tarjeta de 2020 registra **1.159,70 USD por persona**. No obstante, son dólares corrientes: el indicador no descuenta la inflación y, por tanto, no permite afirmar que todo el aumento represente un crecimiento real del gasto sanitario.
+
+**¿Ha mejorado el acceso al agua potable segura?**
+
+En 2020, el **70,48 %** de la población mundial dispone de agua potable gestionada de forma segura, mientras que el **29,52 %** no alcanza ese nivel. El dato evidencia que el acceso todavía **no** es universal. El gráfico es una fotografía de 2020, por lo que no permite responder si la cobertura mejoró a lo largo de todo el periodo.
+
+**¿Ha llegado la electricidad a una mayor parte de la población?**
+
+**Sí**. El acceso mundial a la electricidad aumenta de forma sostenida y alcanza el **90,40 % en 2020**. La expansión es considerable, aunque todavía queda población sin acceso.
+
+**Conclusión del bloque:** las condiciones de vida han mejorado en aspectos importantes, especialmente en longevidad y acceso a electricidad. Sin embargo, el acceso a servicios esenciales sigue sin estar garantizado para toda la población.
+
+### 02 · ¿Estamos más conectados y formados?
+
+**¿Ha aumentado la proporción de adultos alfabetizados?**
+
+**Sí**. La alfabetización de adultos muestra una evolución ascendente y alcanza el **86,98 % en 2020**. El avance es significativo, aunque todavía existe población adulta que no sabe leer y escribir.
+
+**¿Se ha extendido el uso de internet?**
+
+**Sí**, de forma muy notable. La proporción de usuarios pasa del **15,60 % en 2005 al 60,10 % en 2020**. La conectividad se ha extendido rápidamente, pero en 2020 aproximadamente cuatro de cada diez personas todavía no utilizaban internet.
+
+**Conclusión del bloque:** el acceso a la educación básica y a la tecnología ha aumentado, pero la expansión no significa que las brechas de alfabetización y conectividad hayan desaparecido.
+
+### 03 · ¿Progresamos de forma sostenible?
+
+**¿Ha aumentado la participación de las energías renovables?**
+
+**Sí**, si se compara el inicio y el final del periodo. La participación baja desde el **17,53 % en 2000** hasta el **16,64 % en 2005**, pero después inicia una recuperación y alcanza el **19,74 % en 2020**. La tendencia final es positiva, aunque el avance no ha sido lineal.
+
+**¿Han disminuido las emisiones de CO₂ por persona?**
+
+**No** respecto al inicio del periodo. El indicador presenta oscilaciones y alcanza valores superiores durante varios años. En 2020 se sitúa en **4,47 toneladas por persona**, por encima del nivel aproximado de comienzos de siglo. Por tanto, el gráfico no muestra una reducción sostenida de las emisiones per cápita.
+
+**Conclusión del bloque:** las energías renovables han ganado participación, pero ese avance no se ha traducido en una reducción clara de las emisiones de CO₂ por persona durante el periodo analizado.
+
+### Conclusión conjunta
+
+Los datos muestran que **el mundo ha progresado en varias dimensiones del bienestar humano**. Se vive más años, ha aumentado el gasto sanitario por persona, se ha extendido el acceso a la electricidad, ha mejorado la alfabetización y muchas más personas utilizan internet.
+
+Sin embargo, esos avances no han resuelto todas las necesidades básicas: en 2020 casi tres de cada diez personas no disponían de agua potable gestionada de forma segura y cuatro de cada diez no utilizaban internet.
+
+La dimensión ambiental presenta una evolución menos favorable. Aunque las energías renovables han ganado peso, las emisiones de CO₂ por persona permanecen por encima del nivel inicial del periodo.
+
+**La respuesta a la pregunta que da nombre al proyecto es, por tanto, una conclusión con matices: hemos progresado, pero ese progreso no se ha traducido todavía en una mejora universal ni en un modelo claramente sostenible.** Los avances sociales y tecnológicos conviven con desigualdades persistentes y con una presión ambiental que sigue siendo un desafío.
+
+---
+
+## Presentación del proyecto
+
+Además del dashboard interactivo de Power BI, el repositorio incluye una presentación en PDF que resume el planteamiento del proyecto, la fuente y el tratamiento de los datos, las tres páginas del panel, los principales resultados y las limitaciones del análisis.
+
+- [Ver presentación: Un mundo neo-feliz](docs/Un_mundo_neofeliz.pdf)
+
+---
+
+## Metodología y desarrollo
+
+### Alcance del análisis
+
+- **Periodo:** 2000–2020.
+- **Ámbito geográfico:** agregado mundial «Mundo».
+- **Unidad de análisis:** valor de cada indicador por año.
+- **Número de indicadores:** ocho.
+- **Visualización:** tres páginas temáticas en Power BI.
+
+### Modelo de datos
+
+El modelo de Power BI sigue un esquema en estrella:
+
+- `hechos`: valores por país o agregado, indicador y año.
+- `paises`: nombres, regiones, grupos de ingresos y clasificación de agregados.
+- `indicadores`: códigos, nombres, temas, unidades y definiciones.
+- `anios`: dimensión temporal y década.
+
+### Herramientas
+
+| Herramienta | Uso en el proyecto |
+|---|---|
+| PostgreSQL 16 | Base de datos relacional |
+| SQL | Selección, consulta y organización de los indicadores |
+| Power BI Desktop | Modelado y construcción del dashboard |
+| DAX | Medidas y cálculos para tarjetas y visualizaciones |
+
+### Trabajo con PostgreSQL y SQL
+
+Antes de construir el dashboard, se prepararon y consultaron los datos en **PostgreSQL 16**. Esta fase permitió organizar la información del Banco Mundial en una base de datos relacional y obtener conjuntos de datos específicos para cada bloque de análisis.
+
+La estructura se organizó en cuatro tablas:
+
+- `hechos`: almacena el valor de cada indicador para un año y un país o agregado, mediante los campos `iso3`, `codigo_indicador`, `anio` y `valor`.
+- `paises`: contiene la información de los países y agregados, incluido el nombre y el campo `es_agregado`, que permite distinguir los agregados estadísticos.
+- `indicadores`: recoge los códigos WDI, nombres, temas, unidades y definiciones de los indicadores.
+- `anios`: contiene los años y su clasificación por década.
+
+A partir de esta estructura se diseñaron consultas SQL para extraer los datos de las tres páginas. Las consultas seleccionan los ocho indicadores del proyecto, limitan el periodo a 2000–2020 y filtran el agregado mundial `Mundo`, identificado también mediante `es_agregado = True`. De este modo, se evita mezclar los resultados mundiales con registros de países u otros agregados.
+
+Las consultas se separaron por bloque temático, con los siguientes resultados:
+
+| Consulta | Contenido | Registros obtenidos |
+|---|---|---:|
+| Página 1 | Salud y condiciones de vida: 4 indicadores | 84 |
+| Página 2 | Educación y tecnología: 2 indicadores | 37 |
+| Página 3 | Energía y medioambiente: 2 indicadores | 42 |
+| **Total** | **8 indicadores** | **163** |
+
+Finalmente, los resultados se conectaron con Power BI y se integraron en el modelo mediante las relaciones entre la tabla de hechos y las dimensiones de países, indicadores y años.
+
+### Criterios de interpretación
+
+- Se filtra el agregado `Mundo` y `es_agregado = True`, evitando mezclar el dato mundial con países u otros agregados.
+- Los porcentajes y tasas no se suman.
+- Las tarjetas muestran valores de 2020; los gráficos muestran la evolución temporal disponible.
+- El gasto sanitario está expresado en dólares corrientes y no está ajustado por inflación.
+- Los años sin observación no se interpretan como cero.
+- Las tendencias no demuestran causalidad y los resultados mundiales pueden ocultar diferencias entre países y grupos de población.
+
+### Problemas encontrados y decisiones de análisis
+
+Durante la preparación del proyecto surgieron varias decisiones que condicionaron el alcance del análisis. Se documentan aquí porque forman parte del proceso y ayudan a interpretar correctamente el dashboard.
+
+**Definir el periodo de análisis (2000–2020).**  
+La base de datos contiene series con coberturas temporales distintas. Se eligió el intervalo 2000–2020 para trabajar con un periodo común de referencia, suficientemente amplio para observar cambios a lo largo de dos décadas y con una disponibilidad razonable para los indicadores seleccionados. No significa que todos los indicadores tengan datos para cada año.
+
+**Conservar el indicador de usuarios de internet aunque su serie empiece en 2005.**  
+Se decidió mantenerlo porque la expansión de internet es una dimensión esencial de la transformación tecnológica que plantea el proyecto. El gráfico comienza en 2005, primer año disponible en la serie utilizada, en lugar de eliminar el indicador o inventar valores para 2000–2004. Esta decisión permite responder a la pregunta sobre conectividad sin ocultar la limitación temporal.
+
+**Interpretar el gasto sanitario en dólares corrientes.**  
+El indicador seleccionado mide gasto sanitario per cápita en USD corrientes. Su valor aumenta durante el periodo, pero no está ajustado por inflación. Por ello, el dashboard muestra la evolución nominal y evita presentarla como una mejora equivalente del gasto real o del poder adquisitivo sanitario.
+
+**No confundir ausencia de datos con valor cero.**  
+La cobertura varía entre indicadores y años. Cuando no existe una observación, se conserva como dato ausente. No se rellenan huecos ni se exige que todos los indicadores tengan registros simultáneos.
+
+**Distinguir una fotografía de una evolución temporal.**  
+El acceso a agua potable segura se presenta en el dashboard como una distribución para 2020: población con acceso y población restante. Esa visualización permite describir la situación de ese año, pero no responder por sí sola cómo evolucionó el indicador desde 2000.
+
+**Trabajar con el agregado mundial.**  
+El análisis se centra en `Mundo` y filtra `es_agregado = True` para evitar mezclar agregados con países individuales. Esta elección permite estudiar una tendencia global, aunque puede ocultar desigualdades entre regiones y grupos de población.
+
+### Estructura del repositorio
 
 ```text
-un-mundo-neo-feliz/
+
+proyecto_wdi/
 │
-├── README.md
+├── docs/
+│   ├── Guia_proyecto_WDI.pdf
+│   └── Un_mundo_neofeliz.pdf
+│
+├── fotos/
+│   ├── 01_condiciones_basicas.jpg
+│   ├── 02_educacion_tecnologia.jpg
+│   ├── 03_sostenibilidad.jpg
+│   └── cabecera.png
 │
 ├── sql/
-│   ├── 01_esperanza_vida_mortalidad.sql
-│   ├── 02_electricidad_internet.sql
-│   ├── 03_pib_esperanza_vida_paises.sql
-│   ├── 04_esperanza_vida_grupo_ingresos.sql
-│   ├── 05_emisiones_co2_region.sql
-│   ├── 06_energia_renovable_mundial.sql
-│   ├── 07_esperanza_vida_region.sql
-│   └── 08_internet_region.sql
+│   ├── 01_pagina_1_salud_y_condiciones_de_vida.sql
+│   ├── 02_pagina_2_educacion_y_tecnologia.sql
+│   └── 03_pagina_3_energia_y_medioambiente.sql
 │
-├── powerbi/
-│   └── (archivo .pbix, cuando esté preparado)
-│
-└── presentacion/
-    └── (presentación final del proyecto)
+├── .gitattributes
+└── README.md
+
 ```
 
-La estructura es una propuesta para organizar el repositorio. Los archivos se incorporarán a medida que se complete cada fase.
+---
 
-## Próxima fase
+### Fuente de datos
 
-La siguiente fase consiste en construir el panel en Power BI. Se empezará por revisar el modelo y crear las visualizaciones seleccionadas. Después se redactarán las conclusiones a partir de lo que muestren los gráficos, sin anticipar resultados ni atribuir causalidad a las asociaciones observadas.
+La fuente estadística utilizada es el **Banco Mundial**, a través de su base de datos *World Development Indicators (WDI)*.
+
+Los indicadores WDI reúnen estadísticas de desarrollo procedentes del Banco Mundial y de organismos internacionales. Para este proyecto se han seleccionado ocho indicadores y se ha trabajado con el agregado mundial «Mundo».
+
+### Indicadores utilizados
+
+| Indicador | Código WDI | Unidad |
+|---|---|---|
+| Esperanza de vida al nacer | `SP.DYN.LE00.IN` | Años |
+| Gasto sanitario per cápita | `SH.XPD.CHEX.PC.CD` | USD corrientes/persona |
+| Agua potable segura | `SH.H2O.SMDW.ZS` | % de la población |
+| Acceso a electricidad | `EG.ELC.ACCS.ZS` | % de la población |
+| Alfabetización de adultos | `SE.ADT.LITR.ZS` | % de adultos |
+| Usuarios de internet | `IT.NET.USER.ZS` | % de la población |
+| Energías renovables | `EG.FEC.RNEW.ZS` | % del consumo final de energía |
+| Emisiones de CO₂ per cápita | `EN.GHG.CO2.PC.CE.AR5` | Toneladas/persona |
+
+- **Base de datos:** [World Development Indicators — Banco Mundial](https://databank.worldbank.org/source/world-development-indicators).
+- **Licencia:** [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- **Atribución:** Banco Mundial, *Indicadores del Desarrollo Mundial (World Development Indicators)*.
+
+---
+
+## Uso de inteligencia artificial
+
+Se ha utilizado inteligencia artificial como herramienta de apoyo durante el desarrollo del proyecto, principalmente para resolver dudas técnicas, revisar consultas SQL y expresiones DAX, y explorar alternativas de visualización.
+
+La IA se ha empleado como apoyo, no como sustituto del criterio analítico.
+
+---
+
+## Autoría
+
+**Erika Pinel Ortega · *Analista de datos***
+
+- [GitHub](https://github.com/eripinor)
+- [LinkedIn](https://www.linkedin.com/in/erika-pinel/)
+
+---
+
+<div align="center">
+  <strong>UN MUNDO NEO-FELIZ</strong>
+
+  (*Knowledge was the highest good; truth, the supreme value*)
+</div>
