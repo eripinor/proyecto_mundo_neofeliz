@@ -1,0 +1,101 @@
+table 'public hechos'
+	lineageTag: b9158a7d-dd86-4462-912a-31fcbf211e57
+
+	measure 'Esperanza de vida' =
+			
+			CALCULATE(
+			    AVERAGE('public hechos'[valor]),
+			    'public indicadores'[codigo] = "SP.DYN.LE00.IN",
+			    'public paises'[nombre] = "Mundo",
+			    'public paises'[es_agregado] = TRUE(),
+			    'public anios'[anio] = 2020
+			)
+		lineageTag: a46563d2-ea43-412a-b8ce-eb110c809715
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gasto sanitario per cápita' =
+			
+			CALCULATE(
+			    AVERAGE('public hechos'[valor]),
+			    'public indicadores'[codigo] = "SH.XPD.CHEX.PC.CD",
+			    'public paises'[nombre] = "Mundo",
+			    'public paises'[es_agregado] = TRUE(),
+			    'public anios'[anio] = 2020
+			)
+		lineageTag: d2faf57c-537e-492b-beed-753bfb1baac6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Agua potable segura' =
+			
+			CALCULATE(
+			    AVERAGE('public hechos'[valor]),
+			    'public indicadores'[codigo] = "SH.H2O.SMDW.ZS",
+			    'public paises'[nombre] = "Mundo",
+			    'public paises'[es_agregado] = TRUE(),
+			    'public anios'[anio] = 2020
+			)
+		lineageTag: 797af3e7-b4cc-4b89-9a03-745331fe7a20
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Acceso a electricidad' =
+			
+			CALCULATE(
+			    AVERAGE('public hechos'[valor]),
+			    'public indicadores'[codigo] = "EG.ELC.ACCS.ZS",
+			    'public paises'[nombre] = "Mundo",
+			    'public paises'[es_agregado] = TRUE(),
+			    'public anios'[anio] = 2020
+			)
+		lineageTag: a1f6f63f-6e21-49a8-b92b-fe4399e583d4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column iso3
+		dataType: string
+		lineageTag: a94fd72d-ea57-48d0-a916-325637b7deed
+		summarizeBy: none
+		sourceColumn: iso3
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_indicador
+		dataType: string
+		lineageTag: 0123de78-de9d-417b-afc8-4ca83a9316c6
+		summarizeBy: none
+		sourceColumn: codigo_indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ba00363-ee9a-4391-8ece-a499f3e4d7bc
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor
+		dataType: double
+		lineageTag: a49d8c8f-60a7-4393-be64-e4097e537bd4
+		summarizeBy: sum
+		sourceColumn: valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public hechos' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("15-235-163-57.sslip.io", "wdi"),
+				    public_hechos = Origen{[Schema="public",Item="hechos"]}[Data]
+				in
+				    public_hechos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,147 @@
+table Medidas
+	lineageTag: 8e2321a9-6c88-49a8-a03d-803e69083072
+
+	measure 'Porcentaje agua' =
+			
+			CALCULATE(
+			    AVERAGE('public hechos'[valor]),
+			    'public indicadores'[codigo] = "SH.H2O.SMDW.ZS",
+			    'public paises'[nombre] = "Mundo",
+			    'public paises'[es_agregado] = TRUE(),
+			    'public anios'[anio] = 2020
+			)
+		lineageTag: 6cb8c75a-76a5-415a-b834-074054406a53
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Porcentaje resto agua' =
+			
+			100 - [Porcentaje agua]
+		lineageTag: bafc54c0-8792-4b2d-a708-113084e8e43f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Valor agua anillo' =
+			
+			SWITCH(
+			    SELECTEDVALUE('Medidas'[Situacion]),
+			    "Con acceso", [Porcentaje agua],
+			    "Resto", [Porcentaje resto agua]
+			)
+		lineageTag: 68d91207-9ac8-4b8b-8007-c8606949b0b0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Alfabetización de adultos' =
+			
+			CALCULATE(
+			    AVERAGE('public hechos'[valor]),
+			    'public indicadores'[codigo] = "SE.ADT.LITR.ZS",
+			    'public paises'[nombre] = "Mundo",
+			    'public paises'[es_agregado] = TRUE(),
+			    'public anios'[anio] = 2020
+			)
+		lineageTag: 60277327-6515-4fb3-b2ff-2fb19b607fc8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Usuarios de internet' =
+			
+			CALCULATE(
+			    AVERAGE('public hechos'[valor]),
+			    'public indicadores'[codigo] = "IT.NET.USER.ZS",
+			    'public paises'[nombre] = "Mundo",
+			    'public paises'[es_agregado] = TRUE(),
+			    'public anios'[anio] = 2020
+			)
+		lineageTag: e558948f-156c-4026-a140-3dec3cfec6e8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Energías renovables' =
+			
+			CALCULATE(
+			    AVERAGE('public hechos'[valor]),
+			    'public indicadores'[codigo] = "EG.FEC.RNEW.ZS",
+			    'public paises'[nombre] = "Mundo",
+			    'public paises'[es_agregado] = TRUE(),
+			    'public anios'[anio] = 2020
+			)
+		formatString: 0.00
+		lineageTag: af0efabd-d90b-4a11-8126-ef695b14e2aa
+
+	measure 'Emisiones CO2 per cápita' =
+			
+			CALCULATE(
+			    AVERAGE('public hechos'[valor]),
+			    'public indicadores'[codigo] = "EN.GHG.CO2.PC.CE.AR5",
+			    'public paises'[nombre] = "Mundo",
+			    'public paises'[es_agregado] = TRUE(),
+			    'public anios'[anio] = 2020
+			)
+		lineageTag: bd27bbe4-c859-48f7-9480-906b5d76a590
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Energ. renovables' =
+			
+			FORMAT([Energías renovables], "0.00") & " %"
+		lineageTag: 71812332-83c6-4a17-9a26-095a03774420
+
+	measure 'Emisiones CO2' =
+			
+			FORMAT([Emisiones CO2 per cápita], "0.00") & " t/persona"
+		lineageTag: b21f0252-7e72-4572-8789-64dbffcbebc0
+
+	measure Alfabetización =
+			
+			FORMAT([Alfabetización de adultos], "0.00") & " %"
+		lineageTag: 3c5249d1-fdaf-4fdc-8b01-cfb4634ed28e
+
+	measure 'Usuarios internet' =
+			
+			FORMAT([Usuarios de internet], "0.00") & " %"
+		lineageTag: 4af2249d-de54-44d1-a45d-d8b84e738fe7
+
+	measure 'Esp. de vida' =
+			
+			FORMAT([Esperanza de vida], "0.00") & " años"
+		lineageTag: 96cc5e70-d7b2-4980-99a4-8ce73cc12255
+
+	measure 'Gasto sanitario' =
+			
+			FORMAT([Gasto sanitario per cápita], "#,##0.00") & " USD/persona"
+		lineageTag: b3911a12-995c-40ac-b500-b72fecd3b053
+
+	measure 'Agua potable' =
+			
+			FORMAT([Agua potable segura], "0.00") & " %"
+		lineageTag: 03b3f30d-e176-4f87-9569-abfcc2faecdf
+
+	measure Electricidad =
+			
+			FORMAT([Acceso a electricidad], "0.00") & " %"
+		lineageTag: 734f4481-efd3-4623-9702-1cde02c098cf
+
+	column Situacion
+		lineageTag: 06274285-df75-4139-a9e3-8125bff9bb35
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Situacion]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Situacion", STRING,
+				    {
+				        {"Con acceso"},
+				        {"Resto"}
+				    }
+				)
+
+	annotation PBI_Id = b3fd4c4a8dba4a9284212829664db2eb
+

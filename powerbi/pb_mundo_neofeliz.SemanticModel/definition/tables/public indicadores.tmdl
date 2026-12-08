@@ -1,0 +1,79 @@
+table 'public indicadores'
+	lineageTag: 5c26fd1a-48b2-4697-8708-a62117ea9268
+
+	column codigo
+		dataType: string
+		lineageTag: de6fdb32-4b48-49c7-b2f4-8c3ad7257922
+		summarizeBy: none
+		sourceColumn: codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre
+		dataType: string
+		lineageTag: dfb85b7e-c5fe-4e3f-b588-b6c6fd803ba3
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column tema
+		dataType: string
+		lineageTag: 6701b337-c9ef-44e3-be7a-89e37859c977
+		summarizeBy: none
+		sourceColumn: tema
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidad
+		dataType: string
+		lineageTag: a738bae0-3130-442f-b39a-293c55c245b1
+		summarizeBy: none
+		sourceColumn: unidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column mas_alto_es_mejor
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 241a063b-c99f-4b93-afbb-13df4b383c08
+		summarizeBy: none
+		sourceColumn: mas_alto_es_mejor
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_oficial
+		dataType: string
+		lineageTag: fb6b0da8-7791-4bab-a37e-0c65685e5362
+		summarizeBy: none
+		sourceColumn: nombre_oficial
+
+		annotation SummarizationSetBy = Automatic
+
+	column definicion
+		dataType: string
+		lineageTag: c563eae6-41a3-4c29-9291-fff1cc98f5a0
+		summarizeBy: none
+		sourceColumn: definicion
+
+		annotation SummarizationSetBy = Automatic
+
+	column fuente
+		dataType: string
+		lineageTag: 5ae9adb1-8c11-4dc5-bf89-986a2d923ce0
+		summarizeBy: none
+		sourceColumn: fuente
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public indicadores' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("15-235-163-57.sslip.io", "wdi"),
+				    public_indicadores = Origen{[Schema="public",Item="indicadores"]}[Data]
+				in
+				    public_indicadores
+
+	annotation PBI_ResultType = Table
+

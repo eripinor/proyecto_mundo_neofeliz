@@ -1,0 +1,12 @@
+relationship AutoDetected_3e0e8983-ab1a-4fe7-9893-2e2432713dd2
+	fromColumn: 'public hechos'.anio
+	toColumn: 'public anios'.anio
+
+relationship AutoDetected_ecdbc40e-9ea0-477f-b2a8-0ec47a350326
+	fromColumn: 'public hechos'.iso3
+	toColumn: 'public paises'.iso3
+
+relationship be143e18-e72f-a88c-f9a9-1708530f6efa
+	fromColumn: 'public hechos'.codigo_indicador
+	toColumn: 'public indicadores'.codigo
+

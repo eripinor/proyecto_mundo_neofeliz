@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <g fill="none" stroke="#F5F0E3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 82h68c12 0 20-8 20-19 0-10-7-18-17-19-2-16-15-27-31-25-10 1-18 7-22 16-3-1-6-2-9-2-13 0-23 10-23 23 0 14 10 26 24 26Z"/>
+    <path d="M38 101h52"/>
+  </g>
+  <text x="64" y="69" fill="#F5F0E3" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle">CO2</text>
+</svg>

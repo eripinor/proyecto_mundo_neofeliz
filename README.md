@@ -20,7 +20,7 @@
 
 ## La inspiración
 
-El nombre del proyecto nace de una referencia literaria: *Un mundo feliz* (*Brave New World*, 1932), de **Aldous Huxley**. La novela plantea una sociedad que ha alcanzado un alto grado de desarrollo científico y tecnológico, pero invita a cuestionar qué significa realmente vivir bien y qué puede perderse cuando el progreso se convierte en un fin en sí mismo.
+El nombre del proyecto nace de una **referencia literaria**: *Un mundo feliz* (*Brave New World*, 1932), de *Aldous Huxley*. La novela plantea una sociedad que ha alcanzado un alto grado de desarrollo científico y tecnológico, pero invita a cuestionar qué significa realmente vivir bien y qué puede perderse cuando el progreso se convierte en un fin en sí mismo.
 
 Tomando esa idea como punto de partida, este proyecto traslada la reflexión al mundo actual: vivimos en una época marcada por avances médicos, tecnológicos y sociales; sin embargo, progreso tecnológico y bienestar no son necesariamente lo mismo, ya que no todo avance implica un menor impacto sobre el planeta.
 
@@ -177,6 +177,16 @@ El modelo de Power BI sigue un esquema en estrella:
 
 Antes de construir el dashboard, se prepararon y consultaron los datos en **PostgreSQL 16**. Esta fase permitió organizar la información del Banco Mundial en una base de datos relacional y obtener conjuntos de datos específicos para cada bloque de análisis.
 
+### Proyecto de Power BI (PBIP)
+
+El dashboard se ha incorporado al repositorio en formato **Power BI Project (PBIP)**. Este formato permite guardar el informe y su modelo semántico como una estructura de carpetas y archivos, en lugar de depender exclusivamente de un archivo `.pbix`.
+
+El proyecto se organiza en tres elementos:
+
+- `pb_mundo_neofeliz.pbip`: archivo principal para abrir el proyecto desde Power BI Desktop.
+- `pb_mundo_neofeliz.Report/`: contiene los elementos correspondientes al informe y sus páginas.
+- `pb_mundo_neofeliz.SemanticModel/`: contiene los elementos correspondientes al modelo semántico y sus datos.
+
 La estructura se organizó en cuatro tablas:
 
 - `hechos`: almacena el valor de cada indicador para un año y un país o agregado, mediante los campos `iso3`, `codigo_indicador`, `anio` y `valor`.
@@ -244,15 +254,27 @@ proyecto_wdi/
 │   ├── 03_sostenibilidad.jpg
 │   └── cabecera.png
 │
+├── powerbi/
+│   ├── pb_mundo_neofeliz.Report/
+│   ├── pb_mundo_neofeliz.SemanticModel/
+│   └── pb_mundo_neofeliz.pbip
+│
 ├── sql/
 │   ├── 01_pagina_1_salud_y_condiciones_de_vida.sql
 │   ├── 02_pagina_2_educacion_y_tecnologia.sql
 │   └── 03_pagina_3_energia_y_medioambiente.sql
 │
 ├── .gitattributes
+├── .gitignore
 └── README.md
 
 ```
+- **docs/**: contiene la documentación de referencia y la presentación final del proyecto en PDF.
+- **fotos/**: reúne la cabecera y las capturas de las tres páginas del dashboard.
+- **powerbi/**: contiene el proyecto de Power BI en formato PBIP, con el informe y el modelo semántico.
+- **sql/**: contiene las consultas SQL utilizadas para obtener los datos de cada bloque de análisis.
+- **.gitattributes** y **.gitignore**: contienen la configuración y las reglas de Git para el repositorio.
+- **README.md**: documenta el objetivo, la metodología, el desarrollo y las conclusiones del proyecto.
 
 ---
 

@@ -1,0 +1,31 @@
+table 'public anios'
+	lineageTag: db997995-a90a-42b3-a810-6cad6f0008a1
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a6cd2b3-3c2e-44e4-bf9d-6347b7c79485
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column decada
+		dataType: string
+		lineageTag: e55f559a-2b13-4c59-867e-043c5bcd6705
+		summarizeBy: none
+		sourceColumn: decada
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public anios' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("15-235-163-57.sslip.io", "wdi"),
+				    public_anios = Origen{[Schema="public",Item="anios"]}[Data]
+				in
+				    public_anios
+
+	annotation PBI_ResultType = Table
+

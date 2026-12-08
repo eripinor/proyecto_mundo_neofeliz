@@ -1,0 +1,99 @@
+table 'public paises'
+	lineageTag: 27bff6dc-4bf5-4bfb-8c96-df0113b9784b
+
+	column iso3
+		dataType: string
+		lineageTag: f0dcbce6-1f5f-4db0-bd2e-ec73ba96fd6a
+		summarizeBy: none
+		sourceColumn: iso3
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso2
+		dataType: string
+		lineageTag: 302aaa1e-258b-42c5-ad0e-8934b9e5556c
+		summarizeBy: none
+		sourceColumn: iso2
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre
+		dataType: string
+		lineageTag: 917d976a-a4d5-4214-bf51-e2d0a1cab81e
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_en
+		dataType: string
+		lineageTag: bfdaad7c-c719-4469-942f-9105bbff3d8a
+		summarizeBy: none
+		sourceColumn: nombre_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_agregado
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e0224cf6-0c26-44d1-b5dd-6c075966cafc
+		summarizeBy: none
+		sourceColumn: es_agregado
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 96cb2329-8bde-4621-8519-c62ca91057bb
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_ingresos
+		dataType: string
+		lineageTag: b9efc915-cd4e-400d-8afc-f2047b2d3aa2
+		summarizeBy: none
+		sourceColumn: grupo_ingresos
+
+		annotation SummarizationSetBy = Automatic
+
+	column capital
+		dataType: string
+		lineageTag: ef2f8957-4cbe-4810-a787-6f57cd05dbbd
+		summarizeBy: none
+		sourceColumn: capital
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitud
+		dataType: double
+		lineageTag: 867e0338-d6bc-4358-8df4-a3b99939fccc
+		summarizeBy: none
+		sourceColumn: latitud
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitud
+		dataType: double
+		lineageTag: 0309f404-760a-432f-be9a-100e893895fd
+		summarizeBy: none
+		sourceColumn: longitud
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public paises' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("15-235-163-57.sslip.io", "wdi"),
+				    public_paises = Origen{[Schema="public",Item="paises"]}[Data]
+				in
+				    public_paises
+
+	annotation PBI_ResultType = Table
+

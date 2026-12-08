@@ -1,0 +1,23 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["public anios","public hechos","public indicadores","public paises"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'public anios'
+ref table 'public hechos'
+ref table 'public indicadores'
+ref table 'public paises'
+ref table Medidas
+
+ref cultureInfo es-ES
+
