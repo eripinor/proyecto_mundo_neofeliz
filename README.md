@@ -22,21 +22,21 @@
 
 El nombre del proyecto nace de una **referencia literaria**: *Un mundo feliz* (*Brave New World*, 1932), de *Aldous Huxley*. La novela plantea una sociedad que ha alcanzado un alto grado de desarrollo científico y tecnológico, pero invita a cuestionar qué significa realmente vivir bien y qué puede perderse cuando el progreso se convierte en un fin en sí mismo.
 
-Tomando esa idea como punto de partida, este proyecto traslada la reflexión al mundo actual: vivimos en una época marcada por avances médicos, tecnológicos y sociales; sin embargo, progreso tecnológico y bienestar no son necesariamente lo mismo, ya que no todo avance implica un menor impacto sobre el planeta.
+Tomando esa idea como punto de partida, este proyecto traslada dicha reflexión al mundo actual: vivimos en una época marcada por avances médicos, tecnológicos y sociales; sin embargo, progreso tecnológico y bienestar no son necesariamente lo mismo, además, no todo avance implica un menor impacto sobre el planeta.
 
-De esa inquietud nace **Un mundo neo-feliz**: una exploración de los indicadores mundiales de desarrollo para observar hasta qué punto los avances de las últimas décadas se han traducido en mejores condiciones de vida y si ese progreso está siendo compatible con la sostenibilidad: ¿realmente progresar también significa vivir mejor?
+De esa inquietud nace **Un mundo neo-feliz**: una exploración de los indicadores mundiales de desarrollo para observar hasta qué punto los avances de las últimas décadas se han traducido en mejores condiciones de vida y si ese progreso está siendo compatible con la sostenibilidad: *¿realmente progresar también significa vivir mejor?*.
 
 ---
 
 ## Las preguntas de investigación
 
-El análisis se organiza en tres bloques. Cada pregunta se responde a partir de la evolución de los indicadores seleccionados.
+El análisis se organiza en tres bloques. Cada pregunta se ha respondido a partir de la evolución de los indicadores seleccionados.
 
 ### 01 · ¿Vivimos mejor?
 
-**Pregunta principal:** ¿Han mejorado las condiciones básicas de vida en el mundo?
+**¿Han mejorado las condiciones básicas de vida en el mundo?**
 
-| Pregunta específica | Indicador utilizado |
+| Preguntas específicas | Indicadores utilizados |
 |---|---|
 | ¿Vivimos más años que al comienzo del siglo? | Esperanza de vida al nacer |
 | ¿Ha aumentado el gasto sanitario por persona? | Gasto sanitario per cápita |
@@ -49,9 +49,9 @@ El análisis se organiza en tres bloques. Cada pregunta se responde a partir de 
 
 ### 02 · ¿Estamos más conectados y formados?
 
-**Pregunta principal:** ¿Ha avanzado el acceso mundial a la educación y a la tecnología?
+** ¿Ha avanzado el acceso mundial a la educación y a la tecnología?**
 
-| Pregunta específica | Indicador utilizado |
+| Preguntas específicas | Indicadores utilizados |
 |---|---|
 | ¿Ha aumentado la proporción de adultos alfabetizados? | Alfabetización de adultos |
 | ¿Se ha extendido el uso de internet? | Usuarios de internet |
@@ -62,9 +62,9 @@ El análisis se organiza en tres bloques. Cada pregunta se responde a partir de 
 
 ### 03 · ¿Progresamos de forma sostenible?
 
-**Pregunta principal:** ¿Estamos avanzando hacia un modelo energético más sostenible y reduciendo nuestro impacto ambiental?
+**¿Estamos avanzando hacia un modelo energético más sostenible y reduciendo nuestro impacto ambiental?**
 
-| Pregunta específica | Indicador utilizado |
+| Preguntas específicas | Indicadores utilizados |
 |---|---|
 | ¿Ha aumentado la participación de las energías renovables? | Consumo de energías renovables |
 | ¿Han disminuido las emisiones de CO₂ por persona? | Emisiones de CO₂ per cápita |
@@ -77,7 +77,7 @@ El análisis se organiza en tres bloques. Cada pregunta se responde a partir de 
 
 ## Conclusiones finales
 
-Esta sección responde directamente a las preguntas planteadas al inicio del proyecto. Las conclusiones se basan en las tendencias y valores que muestra el dashboard para el periodo 2000–2020*.
+Esta sección responde directamente a las preguntas que se plantearon al inicio del proyecto. Las conclusiones se basan en las tendencias y valores que muestra el dashboard para el periodo 2000–2020*.
 
 *Excepto el uso de internet, cuya serie comienza en 2005.*
 
@@ -127,13 +127,12 @@ En 2020, el **70,48 %** de la población mundial dispone de agua potable gestion
 
 ### Conclusión conjunta
 
-Los datos muestran que **el mundo ha progresado en varias dimensiones del bienestar humano**. Se vive más años, ha aumentado el gasto sanitario por persona, se ha extendido el acceso a la electricidad, ha mejorado la alfabetización y muchas más personas utilizan internet.
+Los datos muestran que **el mundo ha progresado en varios aspectos del bienestar humano**. Se viven más años, ha aumentado el gasto sanitario por persona, se ha extendido el acceso a la electricidad, ha mejorado la alfabetización y muchas más personas utilizan internet.
+Sin embargo, esos avances no han resuelto todas las necesidades consideradas básicas: en 2020 casi tres de cada diez personas no disponían de agua potable gestionada de forma segura y cuatro de cada diez no utilizaban internet.
 
-Sin embargo, esos avances no han resuelto todas las necesidades básicas: en 2020 casi tres de cada diez personas no disponían de agua potable gestionada de forma segura y cuatro de cada diez no utilizaban internet.
+La dimensión ambiental, por otra parte, presenta una evolución menos favorable. Aunque las energías renovables han ganado peso, las emisiones de CO₂ por persona permanecen por encima del nivel inicial del periodo seleccionado.
 
-La dimensión ambiental presenta una evolución menos favorable. Aunque las energías renovables han ganado peso, las emisiones de CO₂ por persona permanecen por encima del nivel inicial del periodo.
-
-**La respuesta a la pregunta que da nombre al proyecto es, por tanto, una conclusión con matices: hemos progresado, pero ese progreso no se ha traducido todavía en una mejora universal ni en un modelo claramente sostenible.** Los avances sociales y tecnológicos conviven con desigualdades persistentes y con una presión ambiental que sigue siendo un desafío.
+**La respuesta a la pregunta que da nombre al proyecto es, por tanto, una conclusión con matices: objetivamente hemos progresado, pero ese progreso no se ha traducido todavía en una mejora universal ni en un modelo claramente sostenible.** Los avances sociales y tecnológicos conviven con desigualdades persistentes y con una presión ambiental que sigue siendo un desafío.
 
 ---
 
@@ -157,7 +156,7 @@ Además del dashboard interactivo de Power BI, el repositorio incluye una presen
 
 ### Modelo de datos
 
-El modelo de Power BI sigue un esquema en estrella:
+El modelo de Power BI sigue un esquema en estrella, proporcionado por el profesor:
 
 - `hechos`: valores por país o agregado, indicador y año.
 - `paises`: nombres, regiones, grupos de ingresos y clasificación de agregados.
@@ -175,7 +174,7 @@ El modelo de Power BI sigue un esquema en estrella:
 
 ### Trabajo con PostgreSQL y SQL
 
-Antes de construir el dashboard, se prepararon y consultaron los datos en **PostgreSQL 16**. Esta fase permitió organizar la información del Banco Mundial en una base de datos relacional y obtener conjuntos de datos específicos para cada bloque de análisis.
+La base de datos del Banco Mundial, alojada en PostgreSQL 16, fue proporcionada por el profesor, con acceso de solo lectura. Sobre ella han  escrito consultas SQL para obtener los conjuntos de datos específicos para cada bloque de análisis.
 
 ### Proyecto de Power BI (PBIP)
 
@@ -187,16 +186,16 @@ El proyecto se organiza en tres elementos:
 - `pb_mundo_neofeliz.Report/`: contiene los elementos correspondientes al informe y sus páginas.
 - `pb_mundo_neofeliz.SemanticModel/`: contiene los elementos correspondientes al modelo semántico y sus datos.
 
-La estructura se organizó en cuatro tablas:
+La base proporciona cuatro tablas:
 
 - `hechos`: almacena el valor de cada indicador para un año y un país o agregado, mediante los campos `iso3`, `codigo_indicador`, `anio` y `valor`.
 - `paises`: contiene la información de los países y agregados, incluido el nombre y el campo `es_agregado`, que permite distinguir los agregados estadísticos.
 - `indicadores`: recoge los códigos WDI, nombres, temas, unidades y definiciones de los indicadores.
 - `anios`: contiene los años y su clasificación por década.
 
-A partir de esta estructura se diseñaron consultas SQL para extraer los datos de las tres páginas. Las consultas seleccionan los ocho indicadores del proyecto, limitan el periodo a 2000–2020 y filtran el agregado mundial `Mundo`, identificado también mediante `es_agregado = True`. De este modo, se evita mezclar los resultados mundiales con registros de países u otros agregados.
+A partir de esta estructura se han diseñado consultas SQL para extraer los datos de las tres páginas. Las consultas seleccionan los ocho indicadores del proyecto y limitan el periodo a **2000–2020**. 
 
-Las consultas se separaron por bloque temático, con los siguientes resultados:
+Las consultas se separaron por bloque temático:
 
 | Consulta | Contenido | Registros obtenidos |
 |---|---|---:|
@@ -209,7 +208,7 @@ Finalmente, los resultados se conectaron con Power BI y se integraron en el mode
 
 ### Criterios de interpretación
 
-- Se filtra el agregado `Mundo` y `es_agregado = True`, evitando mezclar el dato mundial con países u otros agregados.
+- En las visualizaciones se ha aplicado `es_agregado = True` y, cuando era necesario, también `nombre = Mundo`, para evitar que se mezclaran los datos mundiales con otros agregados regionales o económicos.
 - Los porcentajes y tasas no se suman.
 - Las tarjetas muestran valores de 2020; los gráficos muestran la evolución temporal disponible.
 - El gasto sanitario está expresado en dólares corrientes y no está ajustado por inflación.
@@ -221,22 +220,20 @@ Finalmente, los resultados se conectaron con Power BI y se integraron en el mode
 Durante la preparación del proyecto surgieron varias decisiones que condicionaron el alcance del análisis. Se documentan aquí porque forman parte del proceso y ayudan a interpretar correctamente el dashboard.
 
 **Definir el periodo de análisis (2000–2020).**  
-La base de datos contiene series con coberturas temporales distintas. Se eligió el intervalo 2000–2020 para trabajar con un periodo común de referencia, suficientemente amplio para observar cambios a lo largo de dos décadas y con una disponibilidad razonable para los indicadores seleccionados. No significa que todos los indicadores tengan datos para cada año.
+La base de datos contiene series con coberturas temporales distintas. Se ha elegido el intervalo 2000–2020 para trabajar con un periodo común de referencia, suficientemente amplio para observar cambios a lo largo de dos décadas y con una disponibilidad casi total para los indicadores seleccionados.
 
 **Conservar el indicador de usuarios de internet aunque su serie empiece en 2005.**  
-Se decidió mantenerlo porque la expansión de internet es una dimensión esencial de la transformación tecnológica que plantea el proyecto. El gráfico comienza en 2005, primer año disponible en la serie utilizada, en lugar de eliminar el indicador o inventar valores para 2000–2004. Esta decisión permite responder a la pregunta sobre conectividad sin ocultar la limitación temporal.
+Se ha decidido mantenerlo porque la expansión de internet es una dimensión esencial de la transformación tecnológica que plantea el proyecto. El gráfico comienza en 2005, primer año disponible en la serie utilizada, y permite responder a la pregunta sobre conectividad sin ocultar la limitación temporal.
 
 **Interpretar el gasto sanitario en dólares corrientes.**  
-El indicador seleccionado mide gasto sanitario per cápita en USD corrientes. Su valor aumenta durante el periodo, pero no está ajustado por inflación. Por ello, el dashboard muestra la evolución nominal y evita presentarla como una mejora equivalente del gasto real o del poder adquisitivo sanitario.
+El indicador seleccionado mide gasto sanitario per cápita en USD corrientes. Su valor aumenta durante el periodo, pero no está ajustado por inflación, por lo que el dashboard muestra la evolución nominal y y no la presenta como una mejora equivalente del gasto real o del poder adquisitivo sanitario.
 
 **No confundir ausencia de datos con valor cero.**  
-La cobertura varía entre indicadores y años. Cuando no existe una observación, se conserva como dato ausente. No se rellenan huecos ni se exige que todos los indicadores tengan registros simultáneos.
-
-**Distinguir una fotografía de una evolución temporal.**  
-El acceso a agua potable segura se presenta en el dashboard como una distribución para 2020: población con acceso y población restante. Esa visualización permite describir la situación de ese año, pero no responder por sí sola cómo evolucionó el indicador desde 2000.
+La cobertura varía entre indicadores y años. Cuando no existe una observación, se conserva como dato ausente. 
+No se han rellenado huecos ni se exige que todos los indicadores tengan registros simultáneos. 
 
 **Trabajar con el agregado mundial.**  
-El análisis se centra en `Mundo` y filtra `es_agregado = True` para evitar mezclar agregados con países individuales. Esta elección permite estudiar una tendencia global, aunque puede ocultar desigualdades entre regiones y grupos de población.
+El análisis se ha centrado en `Mundo` y filtra `es_agregado = True` para evitar mezclar agregados con países individuales. Esta elección permite estudiar una tendencia global, aunque puede ocultar desigualdades entre regiones y grupos de población.
 
 ### Estructura del repositorio
 
@@ -282,7 +279,7 @@ proyecto_wdi/
 
 La fuente estadística utilizada es el **Banco Mundial**, a través de su base de datos *World Development Indicators (WDI)*.
 
-Los indicadores WDI reúnen estadísticas de desarrollo procedentes del Banco Mundial y de organismos internacionales. Para este proyecto se han seleccionado ocho indicadores y se ha trabajado con el agregado mundial «Mundo».
+Los indicadores WDI reúnen estadísticas de desarrollo procedentes del Banco Mundial y de organismos internacionales.
 
 ### Indicadores utilizados
 

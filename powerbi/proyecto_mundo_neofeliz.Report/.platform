@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "proyecto_mundo_neofeliz"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "432c8346-1eed-4a9a-b7d7-eb5bf8880421"
+  }
+}
