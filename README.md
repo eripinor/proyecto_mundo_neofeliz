@@ -295,8 +295,6 @@ Los indicadores WDI reúnen estadísticas de desarrollo procedentes del Banco Mu
 | Emisiones de CO₂ per cápita | `EN.GHG.CO2.PC.CE.AR5` | Toneladas/persona |
 
 - **Base de datos:** [World Development Indicators — Banco Mundial](https://databank.worldbank.org/source/world-development-indicators).
-- **Licencia:** [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-- **Atribución:** Banco Mundial, *Indicadores del Desarrollo Mundial (World Development Indicators)*.
 
 ---
 

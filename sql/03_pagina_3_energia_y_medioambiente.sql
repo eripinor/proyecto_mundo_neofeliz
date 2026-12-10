@@ -1,9 +1,4 @@
 -- PÁGINA 3 - ENERGÍA Y MEDIOAMBIENTE
--- Base de datos: PostgreSQL (WDI)
--- Periodo de análisis: 2000-2020.
--- Se muestran todos los datos mundiales disponibles dentro del periodo.
--- No se exige que los ocho indicadores tengan dato en todos los años:
--- por ejemplo, Usuarios de internet comienza más tarde.
 
 WITH indicadores_pagina(codigo, indicador) AS (
     VALUES
